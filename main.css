@@ -20,18 +20,6 @@ h1 {
     font-style: normal;
 }
 
-button {
-    margin-top: 16px;
-    padding: 8px 16px;
-    border-radius: 13px;
-    font-weight: 500;
-    background-color: silver;
-}
-
-button:hover {
-    background-color: lightgray;
-}
-
 #tree {
     position: relative;
     width: fit-content;
@@ -43,6 +31,18 @@ button:hover {
     width: 300px;
     max-width: 80vw;
     height: auto;
+}
+
+#hangButton {
+    margin-top: 16px;
+    padding: 8px 16px;
+    border-radius: 13px;
+    font-weight: 500;
+    background-color: silver;
+}
+
+#hangButton:hover {
+    background-color: lightgray;
 }
 
 #tree.placing {
