@@ -8,8 +8,8 @@ body {
     background: #0B1B2B;
     color: white;
     text-align: center;
-    font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
-    font-size: min(18px);
+    font-family: "Open Sans", sans-serif;
+    font-size: 18px;
     padding: 16px;
     min-height: 100vh;
 }
@@ -18,6 +18,16 @@ h1 {
     font-family: "Luckiest Guy", cursive;
     font-weight: 400;
     font-style: normal;
+}
+
+h2 {
+    font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+}
+
+dialog {
+    border: 2px solid black;
+    background-color: whitesmoke;
+    border-radius: 20px;
 }
 
 #tree {
@@ -33,25 +43,33 @@ h1 {
     height: auto;
 }
 
-#hangButton {
-    margin-top: 16px;
-    padding: 8px 16px;
-    border-radius: 13px;
-    font-weight: 500;
-    background-color: silver;
-}
-
-#hangButton:hover {
-    background-color: lightgray;
-}
-
 #tree.placing {
     outline: 3px dashed gold;
 }
 
-.outline {
+.button-primary {
+    margin-top: 16px;
+    padding: 8px 16px;
+    border-radius: 13px;
+    font-weight: 500;
+}
+
+.button-primary:hover {
+    background-color: lightgray;
+}
+
+
+.button-secondary {
+    margin-top: 16px;
+    padding: 8px 16px;
+    border-radius: 13px;
+    font-weight: 500;
     background: transparent;
     color: inherit;
+}
+
+.button-secondary:hover {
+    background: rgba(0,0,0,0.2);
 }
 
 .gift {
@@ -66,4 +84,170 @@ h1 {
 
 #tree.placing .gift {
     pointer-events: none;
+}
+
+.formInput {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 16px auto;
+    text-align: left;
+}
+
+.field {
+    border-radius: 5px;
+    border: 2px solid #C1C2A0;
+    background-color: inherit;
+}
+
+#picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#picker input {
+    position: absolute;
+    opacity: 0;
+}
+
+#picker img {
+    width: 56px;
+    height: 56px;
+    padding: 4px;
+    object-fit: contain;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#picker input:checked + img {
+    border-color: green;
+    background: #e5f3e9;
+}
+
+#picker input:hover + img {
+    border-color: grey;
+    background: whitesmoke;
+}
+
+#picker input:hover:checked + img {
+    border-color: darkgreen;
+    background: #caedd1;
+}
+
+.snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.snow span {
+    position: absolute;
+    top: -10px;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -10px, 0);
+    }
+
+    25% {
+        transform: translate3d(15px, 25vh, 0);
+    }
+
+    50% {
+        transform: translate3d(-10px, 50vh, 0);
+    }
+
+    75% {
+        transform: translate3d(15px, 75vh, 0);
+    }
+
+    100% {
+        transform: translate3d(-5px, 105vh, 0);
+    }
+}
+
+.snow span:nth-child(1) {
+    left: 10%;
+    animation-duration: 10s;
+    animation-delay: 0s;
+}
+
+.snow span:nth-child(2) {
+    left: 20%;
+    animation-duration: 7s;
+    animation-delay: -2s;
+}
+
+.snow span:nth-child(3) {
+    left: 30%;
+    animation-duration: 12s;
+    animation-delay: -5s;
+}
+
+.snow span:nth-child(4) {
+    left: 40%;
+    animation-duration: 9s;
+    animation-delay: -3s;
+}
+
+.snow span:nth-child(5) {
+    left: 50%;
+    animation-duration: 8s;
+    animation-delay: -6s;
+}
+
+.snow span:nth-child(6) {
+    left: 60%;
+    animation-duration: 11s;
+    animation-delay: -1s;
+}
+
+.snow span:nth-child(7) {
+    left: 70%;
+    animation-duration: 6s;
+    animation-delay: -4s;
+}
+
+.snow span:nth-child(8) {
+    left: 80%;
+    animation-duration: 13s;
+    animation-delay: -7s;
+}
+
+.snow span:nth-child(9) {
+    left: 90%;
+    animation-duration: 9s;
+    animation-delay: -2s;
+}
+
+.snow span:nth-child(10) {
+    left: 95%;
+    animation-duration: 7s;
+    animation-delay: -5s;
+}
+
+.snow span:nth-child(odd) {
+    width: 3px;
+    height: 3px;
+    opacity: 0.5;
+}
+
+.snow span:nth-child(even) {
+    width: 6px;
+    height: 6px;
+    opacity: 0.9;
 }
